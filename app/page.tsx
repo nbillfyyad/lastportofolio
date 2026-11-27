@@ -27,6 +27,7 @@ import {
   MessageCircle,
   Hand,
   Briefcase,
+  GraduationCap,
 } from "lucide-react";
 import {
   collection,
@@ -51,6 +52,34 @@ const FORMSPREE_URL = "https://formspree.io/f/xrpqdddl";
 const TIKTOK_URL = "https://www.tiktok.com/@si_snapcat?_r=1&_t=ZS-9BkUbJuxdG4";
 const INSTAGRAM_URL = "https://www.instagram.com/nbillfyyad?fqnt=bGhsN29oZTJqaHpk";
 const LINKEDIN_URL = "https://www.linkedin.com/in/nabil-fayyad-nahrul-ilmi-febriano-882373435?utm_source=share_via&utm_content=profile&utm_medium=member_android";
+
+interface EducationItem {
+  id: number;
+  school: string;
+  major: string;
+  period: string;
+  note: string;
+  logoUrl?: string;
+}
+
+const EDUCATIONS: EducationItem[] = [
+  {
+    id: 1,
+    school: "SMKS Bustanul Falah",
+    major: "Computer and Network Engineering",
+    period: "Graduated 2026",
+    note: "Vocational High School (SMK)",
+    logoUrl: "/bufa.png",
+  },
+  {
+    id: 2,
+    school: "SMKS Ibnu Sina",
+    major: "Computer and Network Engineering",
+    period: "Grade 10 (1st Year)",
+    note: "Vocational High School (SMK)",
+    logoUrl: "/ibsi.png",
+  },
+];
 
 const CERTIFICATES = [
   {
@@ -217,6 +246,31 @@ function formatCommentTime(createdAt?: Timestamp | null): string {
     month: "short",
     year: "numeric",
   });
+}
+
+function SchoolLogoBadge({
+  logoUrl,
+  schoolName,
+}: {
+  logoUrl?: string;
+  schoolName: string;
+}) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-zinc-950/90 border border-zinc-800/90 flex items-center justify-center shrink-0 overflow-hidden">
+      {logoUrl && !imgError ? (
+        <img
+          src={logoUrl}
+          alt={`${schoolName} logo`}
+          onError={() => setImgError(true)}
+          className="w-9 h-9 sm:w-10 sm:h-10 object-contain"
+        />
+      ) : (
+        <GraduationCap className="w-6 h-6 text-zinc-300" />
+      )}
+    </div>
+  );
 }
 
 function AquariusMeteorBackground() {
@@ -1198,6 +1252,13 @@ export default function PortfolioPage() {
               About
             </a>
             <a
+              href="#education"
+              onClick={(e) => smoothScrollToSection(e, "#education")}
+              className="hover:text-white transition"
+            >
+              Education
+            </a>
+            <a
               href="#experiences"
               onClick={(e) => smoothScrollToSection(e, "#experiences")}
               className="hover:text-white transition"
@@ -1302,6 +1363,13 @@ export default function PortfolioPage() {
                   <User className="w-3.5 h-3.5" /> Go to About
                 </a>
                 <a
+                  href="#education"
+                  onClick={(e) => smoothScrollToSection(e, "#education")}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-200 bg-zinc-900/90 border border-zinc-700/80 hover:border-zinc-500 transition inline-flex items-center gap-1.5"
+                >
+                  <GraduationCap className="w-3.5 h-3.5" /> Go to Education
+                </a>
+                <a
                   href="#experiences"
                   onClick={(e) => smoothScrollToSection(e, "#experiences")}
                   className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-200 bg-zinc-900/90 border border-zinc-700/80 hover:border-zinc-500 transition inline-flex items-center gap-1.5"
@@ -1354,6 +1422,40 @@ export default function PortfolioPage() {
               by building web projects using HTML, CSS, JavaScript, Next.js, Laravel, PHP, React.js, Three.js, and MySQL, and exploring clean, responsive user interfaces.
             </p>
           </GlossySpotlightCard>
+        </section>
+
+        {/* EDUCATION SECTION */}
+        <section id="education" className="w-full space-y-6">
+          <div className="space-y-1">
+            <h2 className="text-2xl sm:text-3xl font-bold text-chrome">Education</h2>
+            <p className="text-xs sm:text-sm text-zinc-400">
+              My vocational school background and major.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {EDUCATIONS.map((edu) => (
+              <GlossySpotlightCard key={edu.id} className="p-5 sm:p-6">
+                <div className="flex items-start gap-4">
+                  <SchoolLogoBadge logoUrl={edu.logoUrl} schoolName={edu.school} />
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <h3 className="font-bold text-base sm:text-lg text-white leading-snug">
+                      {edu.school}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-zinc-300">
+                      {edu.major}
+                    </p>
+                    <p className="text-[11px] text-zinc-400">
+                      {edu.note}
+                    </p>
+                    <p className="text-xs font-mono text-zinc-400 pt-1">
+                      {edu.period}
+                    </p>
+                  </div>
+                </div>
+              </GlossySpotlightCard>
+            ))}
+          </div>
         </section>
 
         {/* EXPERIENCES SECTION */}
@@ -1918,6 +2020,15 @@ export default function PortfolioPage() {
                     className="hover:text-white transition"
                   >
                     About
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#education"
+                    onClick={(e) => smoothScrollToSection(e, "#education")}
+                    className="hover:text-white transition"
+                  >
+                    Educations
                   </a>
                 </li>
                 <li>
