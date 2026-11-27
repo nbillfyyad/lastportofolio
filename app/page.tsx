@@ -1178,7 +1178,7 @@ export default function PortfolioPage() {
           >
             <span className="w-2 h-2 rounded-full bg-zinc-200 shadow-[0_0_10px_rgba(255,255,255,0.85)]" />
             <span>
-              nabil<span className="text-zinc-300/80">.my.id</span>
+              nabilfebriano<span className="text-zinc-300/80">.my.id</span>
             </span>
           </a>
 
@@ -1889,7 +1889,7 @@ export default function PortfolioPage() {
               >
                 <span className="w-2 h-2 rounded-full bg-zinc-200 shadow-[0_0_10px_rgba(255,255,255,0.85)]" />
                 <span>
-                  nabil<span className="text-zinc-400">.my.id</span>
+                  nabilfebriano<span className="text-zinc-400">.my.id</span>
                 </span>
               </a>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-md">
@@ -2016,7 +2016,7 @@ export default function PortfolioPage() {
           </div>
 
           <div className="pt-5 border-t border-zinc-800/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-500">
-            <span>&copy; 2026 Nabil. All rights reserved.</span>
+            <span>&copy; 2026 NabilFebriano. All rights reserved.</span>
             <a
               href="#home"
               onClick={(e) => smoothScrollToSection(e, "#home")}
