@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #090a0c;
+  background-image: 
+    radial-gradient(circle at 15% 0%, rgba(161, 161, 170, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(113, 113, 122, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(82, 82, 91, 0.12) 0%, transparent 50%);
+  color: #f4f4f5;
+  overflow-x: hidden;
+}
+
+.glossy-surface {
+  background: linear-gradient(155deg, rgba(39, 42, 49, 0.72) 0%, rgba(17, 19, 23, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 
+    0 12px 32px -8px rgba(0, 0, 0, 0.85),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+.text-chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 48%, #71717a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-chrome {
+  background: linear-gradient(180deg, #3f434e 0%, #202329 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-chrome:hover {
+  background: linear-gradient(180deg, #525766 0%, #2a2e36 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
