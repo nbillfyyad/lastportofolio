@@ -44,7 +44,7 @@ import { PROJECTS, ProjectItem } from "@/data/projects";
 const WHATSAPP_NUMBER = "6282111441770";
 // Ganti dengan alamat Gmail tujuan kamu
 const GMAIL_TARGET = "nbillfyyad28@gmail.com";
-// Opsional: ganti dengan endpoint Formspree kamu jika ingin mengirim langsung via API
+// Endpoint Formspree kamu
 const FORMSPREE_URL = "https://formspree.io/f/xrpqdddl";
 
 // Ganti dengan link sosial media kamu
@@ -994,11 +994,12 @@ export default function PortfolioPage() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  // State Contact Me (Gmail + WhatsApp)
+  // State Contact Me (Formspree + WhatsApp)
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
   const [contactStatus, setContactStatus] = useState("");
+  const [isSendingContact, setIsSendingContact] = useState(false);
 
   // State Menu Komen (Firestore Real-time)
   const [comments, setComments] = useState<CommentItem[]>(FALLBACK_COMMENTS);
@@ -1074,38 +1075,42 @@ export default function PortfolioPage() {
     return `Halo, saya ${contactName} (${contactEmail}).\n\nPesan:\n${contactMessage}`;
   };
 
-  const handleSendToGmail = async (e: React.FormEvent) => {
+  const handleSendFormspree = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) return;
-
-    const formatted = buildFormattedMessage();
-
-    if (!FORMSPREE_URL.includes("your_form_id")) {
-      try {
-        await fetch(FORMSPREE_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            name: contactName,
-            email: contactEmail,
-            message: contactMessage,
-          }),
-        });
-      } catch {
-        // Tetap lanjut buka compose Gmail jika request API gagal
-      }
+    if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim() || isSendingContact) {
+      return;
     }
 
-    const subject = encodeURIComponent(`Request a Portfolio from ${contactName}`);
-    const body = encodeURIComponent(formatted);
-    window.open(
-      `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-        GMAIL_TARGET
-      )}&su=${subject}&body=${body}`,
-      "_blank"
-    );
+    setIsSendingContact(true);
+    setContactStatus("");
 
-    setContactStatus("The Gmail draft opens with the pre-written message.");
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: contactName.trim(),
+          email: contactEmail.trim(),
+          message: contactMessage.trim(),
+        }),
+      });
+
+      if (res.ok) {
+        setContactName("");
+        setContactEmail("");
+        setContactMessage("");
+        setContactStatus("Pesan berhasil terkirim!");
+      } else {
+        setContactStatus("Gagal mengirim pesan. Coba lagi ya.");
+      }
+    } catch {
+      setContactStatus("Gagal mengirim pesan. Cek koneksi lalu coba lagi.");
+    } finally {
+      setIsSendingContact(false);
+    }
   };
 
   const handleSendToWhatsApp = () => {
@@ -1613,7 +1618,7 @@ export default function PortfolioPage() {
             <div className="space-y-4">
               <h2 className="text-2xl sm:text-3xl font-bold text-chrome">Contact Me</h2>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Send a direct message to <span className="text-zinc-200">Gmail</span> or{" "}
+                Send a direct message via <span className="text-zinc-200">Contact Form</span> or{" "}
                 <span className="text-zinc-200">WhatsApp</span>, or visit my social media below.
               </p>
 
@@ -1652,9 +1657,10 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            <form onSubmit={handleSendToGmail} className="space-y-3">
+            <form onSubmit={handleSendFormspree} className="space-y-3">
               <input
                 type="text"
+                name="name"
                 required
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
@@ -1663,6 +1669,7 @@ export default function PortfolioPage() {
               />
               <input
                 type="email"
+                name="email"
                 required
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
@@ -1670,6 +1677,7 @@ export default function PortfolioPage() {
                 className="w-full px-4 py-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
               />
               <textarea
+                name="message"
                 rows={3}
                 required
                 value={contactMessage}
@@ -1681,9 +1689,11 @@ export default function PortfolioPage() {
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <button
                   type="submit"
-                  className="btn-chrome px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-2"
+                  disabled={isSendingContact}
+                  className="btn-chrome px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-2 disabled:opacity-60"
                 >
-                  <Mail className="w-4 h-4" /> Send to Gmail{" "}
+                  <Mail className="w-4 h-4" />
+                  {isSendingContact ? "Sending..." : "Send Message"}
                   <Send className="w-3.5 h-3.5" />
                 </button>
 
